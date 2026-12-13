@@ -1,0 +1,7 @@
+{% extends "djangoapp/base.html" %}{% block content %}
+<h1>Post Review for {{ dealer.name }}</h1>
+<form method="post">{% csrf_token %}
+<label>Review</label><textarea name="review" rows="4" placeholder="Write your review"></textarea>
+<label><input type="checkbox" name="purchase" style="width:auto"> I purchased a car from this dealer</label>
+<button class="btn" type="submit">Post Review</button></form>
+{% endblock %}

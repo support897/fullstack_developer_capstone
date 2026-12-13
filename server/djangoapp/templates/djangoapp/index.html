@@ -1,0 +1,7 @@
+{% extends "djangoapp/base.html" %}{% block content %}
+<h1>Dealerships</h1>
+<form method="get"><label>Filter by State</label><input name="state" value="{{ state }}" placeholder="e.g. Kansas"><button class="btn" type="submit">Filter</button></form>
+{% for d in dealers %}<div class="card"><h2>{{ d.name }}</h2><p>{{ d.city }}, {{ d.state }} — {{ d.address }}, {{ d.zip_code }}</p>
+<a class="btn" href="/djangoapp/dealer/{{ d.id }}">View Dealer</a>
+{% if user.is_authenticated %}<a class="btn" href="/djangoapp/postreview/{{ d.id }}">Review Dealer</a>{% endif %}</div>{% endfor %}
+{% endblock %}
