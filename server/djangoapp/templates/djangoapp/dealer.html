@@ -2,5 +2,5 @@
 <h1>{{ dealer.name }}</h1><p>{{ dealer.city }}, {{ dealer.state }} — {{ dealer.address }}, {{ dealer.zip_code }}</p>
 {% if user.is_authenticated %}<a class="btn" href="/djangoapp/postreview/{{ dealer.id }}">Review Dealer</a>{% endif %}
 <h2>Reviews</h2>
-{% for r in reviews %}<div class="card"><b>{{ r.name }}</b><p>{{ r.review }}</p><p>Sentiment: {{ r.sentiment }}</p></div>{% empty %}<p>No reviews yet.</p>{% endfor %}
+{% for r in reviews %}<div class="card"><b>{{ r.name }}</b><p>{{ r.review }}</p><p>Sentiment: {% if r.sentiment == 'positive' %}<img src="https://cdn-icons-png.flaticon.com/512/742/742751.png" alt="positive sentiment" width="28"> 😊 positive{% elif r.sentiment == 'negative' %}<img src="https://cdn-icons-png.flaticon.com/512/742/742752.png" alt="negative sentiment" width="28"> 😞 negative{% else %}😐 neutral{% endif %}</p></div>{% empty %}<p>No reviews yet.</p>{% endfor %}
 {% endblock %}

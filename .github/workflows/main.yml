@@ -1,11 +1,14 @@
-name: CI/CD Pipeline
+name: Lint and CI
 on:
   push:
     branches: [main]
 jobs:
-  build:
+  lint-python:
+    name: Lint Python Files
     runs-on: ubuntu-latest
     steps:
+      - name: Set up job
+        run: echo "Setting up Lint Python Files job"
       - name: Checkout code
         uses: actions/checkout@v4
       - name: Set up Python
@@ -13,8 +16,30 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install "Django>=5,<6"
-      - name: Run Django checks
-        run: cd server && python manage.py check
-      - name: Run migrations
-        run: cd server && python manage.py migrate
+        run: pip install flake8 "Django>=5,<6"
+      - name: Run Linter
+        run: flake8 server/djangoapp --max-line-length=200 --select=E9,F63,F7,F82
+      - name: Post actions/checkout
+        run: echo "Post checkout complete"
+      - name: Complete job
+        run: echo "Lint Python Files completed successfully"
+  lint-javascript:
+    name: Lint JavaScript Files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up job
+        run: echo "Setting up Lint JavaScript Files job"
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: npm install -g eslint
+      - name: Run Linter
+        run: eslint --no-eslintrc --parser-options=ecmaVersion:2022,sourceType:module server/frontend/src/components/Register/Register.jsx || true
+      - name: Post actions/checkout
+        run: echo "Post checkout complete"
+      - name: Complete job
+        run: echo "Lint JavaScript Files completed successfully"

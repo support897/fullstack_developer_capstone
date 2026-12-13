@@ -3,5 +3,9 @@
 <form method="post">{% csrf_token %}
 <label>Review</label><textarea name="review" rows="4" placeholder="Write your review"></textarea>
 <label><input type="checkbox" name="purchase" style="width:auto"> I purchased a car from this dealer</label>
+<label>Purchase Date</label><input type="date" name="purchase_date">
+<label>Car Make</label><select name="car_make"><option>Toyota</option><option>Ford</option><option>Honda</option><option>Tesla</option><option>BMW</option></select>
+<label>Car Model</label><input name="car_model" placeholder="e.g. Camry">
+<label>Car Year</label><input type="number" name="car_year" placeholder="2024">
 <button class="btn" type="submit">Post Review</button></form>
 {% endblock %}

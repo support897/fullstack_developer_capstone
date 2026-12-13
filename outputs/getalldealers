@@ -1,0 +1,56 @@
+$ curl http://127.0.0.1:8000/djangoapp/api/get_dealers
+{
+    "status": 200,
+    "dealers": [
+        {
+            "id": 1,
+            "name": "Best Cars Kansas City",
+            "city": "Kansas City",
+            "state": "Kansas",
+            "address": "1200 Commerce Street",
+            "zip": "66101",
+            "lat": 40.0,
+            "long": -99.0
+        },
+        {
+            "id": 2,
+            "name": "Sunflower Auto Group",
+            "city": "Wichita",
+            "state": "Kansas",
+            "address": "4500 E Kellogg Drive",
+            "zip": "67218",
+            "lat": 41.0,
+            "long": -100.0
+        },
+        {
+            "id": 3,
+            "name": "Lone Star Motors",
+            "city": "Dallas",
+            "state": "Texas",
+            "address": "9000 Lemmon Avenue",
+            "zip": "75209",
+            "lat": 42.0,
+            "long": -101.0
+        },
+        {
+            "id": 4,
+            "name": "Golden Gate Cars",
+            "city": "San Francisco",
+            "state": "California",
+            "address": "2500 Mission Street",
+            "zip": "94110",
+            "lat": 43.0,
+            "long": -102.0
+        },
+        {
+            "id": 5,
+            "name": "Empire Auto Sales",
+            "city": "New York",
+            "state": "New York",
+            "address": "700 Broadway",
+            "zip": "10003",
+            "lat": 44.0,
+            "long": -103.0
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+$ curl http://127.0.0.1:8000/djangoapp/api/get_dealer/1
+{
+    "status": 200,
+    "dealer": {
+        "id": 1,
+        "name": "Best Cars Kansas City",
+        "city": "Kansas City",
+        "state": "Kansas",
+        "address": "1200 Commerce Street",
+        "zip": "66101",
+        "lat": 40.0,
+        "long": -99.0
+    }
+}

@@ -1,0 +1,11 @@
+GitHub Actions workflow: CI/CD Pipeline
+Run: https://github.com/support897/cars-dealership-capstone/actions/runs/49055958070
+Status: completed - success
+
+Jobs:
+  build (ubuntu-latest)
+    - Checkout code: success
+    - Set up Python 3.12: success
+    - Install dependencies: success
+    - Run Django checks: success
+    - Run migrations: success

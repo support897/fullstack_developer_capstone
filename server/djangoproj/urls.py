@@ -16,8 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from djangoapp import views as djangoapp_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('djangoapp/', include('djangoapp.urls')),
+    path('analyze/<str:text>', lambda request, text: djangoapp_views.analyze_review_text(request, text)),
 ]

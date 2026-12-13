@@ -1,0 +1,22 @@
+$ curl http://127.0.0.1:8000/djangoapp/api/get_reviews/1
+{
+    "status": 200,
+    "reviews": [
+        {
+            "id": 1,
+            "name": "ilse",
+            "dealer_id": 1,
+            "review": "Fantastic services, the staff were helpful and honest.",
+            "purchase": true,
+            "sentiment": "positive"
+        },
+        {
+            "id": 2,
+            "name": "James",
+            "dealer_id": 1,
+            "review": "Great experience buying my first car here.",
+            "purchase": true,
+            "sentiment": "positive"
+        }
+    ]
+}

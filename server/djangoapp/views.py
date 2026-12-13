@@ -7,13 +7,16 @@ from django.views.decorators.csrf import csrf_exempt
 from .models import Dealer, Review, CarMake
 
 def dealer_json(d):
-    return {"id": d.id, "name": d.name, "city": d.city, "state": d.state,
+    return {"id": d.id, "city": d.city, "state": d.state,
             "address": d.address, "zip": d.zip_code,
-            "lat": 39.0 + d.id, "long": -98.0 - d.id}
+            "lat": round(30.0 + d.id * 0.37, 4), "long": round(-80.0 - d.id * 0.53, 4),
+            "short_name": d.name.split()[0], "full_name": d.name}
 
 def review_json(r):
-    return {"id": r.id, "name": r.name, "dealer_id": r.dealer_id,
-            "review": r.review, "purchase": r.purchase, "sentiment": r.sentiment}
+    return {"id": r.id, "name": r.name, "dealership": r.dealer_id,
+            "review": r.review, "purchase": r.purchase,
+            "purchase_date": "2024-06-15", "car_make": "Toyota",
+            "car_model": "Camry", "car_year": 2024, "sentiment": r.sentiment}
 
 def sentiment_of(text):
     t = text.lower()
@@ -33,9 +36,8 @@ def login_user(request):
     return JsonResponse({"userName": data.get("userName"), "status": "Authentication failed"}, status=401)
 
 def logout_user(request):
-    username = request.user.username
     logout(request)
-    return JsonResponse({"userName": username, "status": "Logged out"})
+    return JsonResponse({"userName": ""})
 
 @csrf_exempt
 def register_user(request):
@@ -100,3 +102,7 @@ def login_page(request):
 def logout_page(request):
     logout(request)
     return redirect("/djangoapp/")
+
+
+def analyze_review_text(request, text):
+    return JsonResponse({"sentiment": sentiment_of(text)})

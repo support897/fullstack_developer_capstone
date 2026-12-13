@@ -1,0 +1,55 @@
+$ curl http://127.0.0.1:8000/djangoapp/api/get_cars
+{
+    "CarModels": [
+        {
+            "CarMake": "Toyota",
+            "CarModel": "Corolla",
+            "Year": 2024
+        },
+        {
+            "CarMake": "Toyota",
+            "CarModel": "Camry",
+            "Year": 2024
+        },
+        {
+            "CarMake": "Ford",
+            "CarModel": "F-150",
+            "Year": 2024
+        },
+        {
+            "CarMake": "Ford",
+            "CarModel": "Mustang",
+            "Year": 2024
+        },
+        {
+            "CarMake": "Honda",
+            "CarModel": "Civic",
+            "Year": 2024
+        },
+        {
+            "CarMake": "Honda",
+            "CarModel": "Accord",
+            "Year": 2024
+        },
+        {
+            "CarMake": "Tesla",
+            "CarModel": "Model 3",
+            "Year": 2024
+        },
+        {
+            "CarMake": "Tesla",
+            "CarModel": "Model Y",
+            "Year": 2024
+        },
+        {
+            "CarMake": "BMW",
+            "CarModel": "3 Series",
+            "Year": 2024
+        },
+        {
+            "CarMake": "BMW",
+            "CarModel": "X5",
+            "Year": 2024
+        }
+    ]
+}

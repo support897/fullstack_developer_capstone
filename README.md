@@ -1,4 +1,6 @@
-# Cars Dealership
+# fullstack_developer_capstone
+
+## Cars Dealership
 
 Full-stack development capstone project for Cars Dealership, a national car retailer in the U.S.
 
